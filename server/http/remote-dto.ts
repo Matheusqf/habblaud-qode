@@ -72,7 +72,7 @@ export function createRemoteDto(secret: Buffer = randomBytes(32)): RemoteDto {
     const g = privateActivity(a);
     return pick({ ...g, id: opaque('t', a.id) }, ACTIVITY);
   };
-  const ACTIVITY: Rules<Activity> = { id: 'keep', kind: 'keep', icon: 'keep', text: 'keep', detail: 'drop', tool: 'drop', at: 'keep', durationMs: 'keep', error: 'keep', questions: 'drop' };
+  const ACTIVITY: Rules<Activity> = { id: 'keep', kind: 'keep', icon: 'keep', text: 'keep', detail: 'drop', tool: 'drop', at: 'keep', durationMs: 'keep', error: 'keep', questions: 'drop', questionsHidden: 'drop' };
 
   const AGENT: Rules<AgentInfo> = {
     id: (v) => agentId(v),
@@ -108,6 +108,7 @@ export function createRemoteDto(secret: Buffer = randomBytes(32)): RemoteDto {
     permission: 'drop',
     canMessage: 'drop',
     observed: 'drop',
+    reply: 'drop',
   };
   const ROOM: Rules<RoomInfo> = {
     id: (v) => roomId(v),

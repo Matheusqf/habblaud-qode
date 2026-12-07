@@ -26,6 +26,7 @@ export class Hub {
    * desviam pedidos de permissão do terminal: PermissionRegistry.viewers).
    */
   private observers = new Set<(ev: HubEvent) => void>();
+  private noticeCbs = new Set<(notice: Notice) => void>();
   private readonly throttleMs: number;
   private readonly pingMs: number;
   /** Quem pode responder pelo escritório; padrão: Host local. A porta remota (http/remote.ts) troca a regra. */
@@ -88,6 +89,16 @@ export class Hub {
     }
   }
 
+  /**
+   * Avisado a cada aviso transmitido (ex.: as notificações push). Chamado depois de o aviso já ter saído para os
+   * clientes: quem escuta não muda a ordem nem o conteúdo do que o SSE envia, e uma exceção aqui não derruba a
+   * transmissão.
+   */
+  onNotice(cb: (notice: Notice) => void): () => void {
+    this.noticeCbs.add(cb);
+    return () => void this.noticeCbs.delete(cb);
+  }
+
   /** Páginas conectadas por um Host local (localhost/127.x): quem pode responder pelo escritório. */
   get localSize(): number {
     let n = 0;
@@ -141,6 +152,13 @@ export class Hub {
     for (const n of r.notices) {
       this.writeAll(frame('notice', n));
       this.emit({ type: 'notice', data: n });
+      for (const cb of this.noticeCbs) {
+        try {
+          cb(n);
+        } catch {
+          // quem escuta não atrapalha a transmissão
+        }
+      }
     }
     return r.snapshot;
   }
