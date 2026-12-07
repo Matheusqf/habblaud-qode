@@ -2,6 +2,7 @@
 // status (400, 404, 405, 409), o fluxo completo (registrar → esperar → decidir), o long-poll sem decisão,
 // a resposta imediata sem páginas abertas, as perguntas do AskUserQuestion e os pedidos fictícios do demo.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PRODUCT_NAME } from '../../shared/brand';
 import type { OfficeSnapshot, PermissionRequestInfo } from '../../shared/types';
 import { setQuiet } from '../log';
 import { hookJson, MAIN, request, servePermissions, type PermissionServer } from '../test/permission-server';
@@ -190,7 +191,7 @@ describe('rotas', () => {
     const after = ((await request(srv.base, '/api/snapshot')).json as OfficeSnapshot).agents.find((a) => a.id === agentId)!;
     expect(after.permission).toBeUndefined();
     expect(after.status).toBe('working');
-    expect(after.recent.at(-1)).toMatchObject({ icon: '💬', text: 'Respondido no QODE Office' });
+    expect(after.recent.at(-1)).toMatchObject({ icon: '💬', text: `Respondido no ${PRODUCT_NAME}` });
   });
 
   it('demo: o pedido fictício responde pela mesma rota', async () => {

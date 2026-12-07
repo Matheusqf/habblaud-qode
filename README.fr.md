@@ -820,7 +820,7 @@ node scripts/agent-event.mjs end      --tool script
 Événements : `start`, `prompt`, `activity`, `waiting`, `idle` et `end` ; le premier de la session doit avoir `cwd`
 (le dossier du projet). Une session sans événements pendant `HABBLAUD_EXTERNAL_TTL` minutes (30 par défaut) part
 toute seule. Accepté uniquement depuis cet ordinateur, sans terminal, historique, tokens, réponses ni messages, et les
-agents externes **ne montent jamais dans Habblaud World**. `HABBLAUD_EXTERNAL=0` le désactive.
+agents externes **ne montent jamais dans Habblaud World**. Dans ce fork QODE ils restent désactivés jusqu'à `HABBLAUD_EXTERNAL=1`.
 
 ### GitHub dans le bureau
 
@@ -962,7 +962,7 @@ Tout fonctionne sans rien configurer. Si vous avez besoin d'ajuster quelque chos
 | `HABBLAUD_OPENCODE_URL` | désactivé | Adresse du serveur `opencode serve` (par exemple `http://127.0.0.1:4096`), en mode Node. Origine seule : sans utilisateur, chemin ni paramètres. Sans elle, OpenCode reste désactivé. |
 | `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Fichier contenant le mot de passe du serveur (basic auth, utilisateur `opencode`). Lu au démarrage de Habblaud ; il l'emporte sur `HABBLAUD_OPENCODE_PASSWORD`. |
 | `HABBLAUD_OPENCODE_PASSWORD` | — | Le mot de passe du serveur, quand il n'y a pas de fichier.|
-| `HABBLAUD_EXTERNAL` | activé | `0` désactive les agents externes (`POST /api/external/events`, voir [Autres outils](#autres-outils-agents-externes)). |
+| `HABBLAUD_EXTERNAL` | désactivé | `1` active les agents externes (`POST /api/external/events`, voir [Autres outils](#autres-outils-agents-externes)). |
 | `HABBLAUD_EXTERNAL_TTL` | `30` | Minutes sans événements avant qu'un agent externe parte tout seul (1 à 1440).|
 | `HABBLAUD_CODEX_APPSERVER` | activé (en mode Node uniquement, avec le terminal) | `0` désactive le canal parallèle : valider depuis le bureau les demandes du `codex` du terminal relié au daemon (voir [Codex](#codex)). |
 | `HABBLAUD_UPDATE_CHECK` | activé | `0` désactive la vérification de nouvelle version (une requête aux releases du dépôt sur GitHub toutes les 6 h). |

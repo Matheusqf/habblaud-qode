@@ -247,7 +247,7 @@ if (opencodeHttp) agents.add(opencodeHttp);
 // (CodexLive); sem ela (nenhuma pasta do Codex ou HABBLAUD_CODEX=0) a rota responde {ok: false}.
 const codexLive: CodexLive | undefined = codex;
 // Agentes externos (ferramentas sem suporte próprio): entram por POST /api/external/events;
-// HABBLAUD_EXTERNAL=0 desliga (a rota responde 404).
+// Na QODE só liga com HABBLAUD_EXTERNAL=1; sem a flag a rota responde 404.
 const external = config.external ? new ExternalSource({ accounts, office, ttlMin: config.externalTtlMin }) : undefined;
 if (external) agents.add(external);
 // Chave local do hook do Codex (codex/key.ts), só com o Codex no escritório: a prova das chamadas do hook que não vêm
@@ -782,7 +782,7 @@ server.listen(config.port, config.host, () => {
   const oc = config.opencode;
   if (oc) log.info(tr('   OpenCode: ligado em {0} ({1}).', [oc.url, oc.password ? tr('com senha') : tr('sem senha')]));
   else if (config.opencodeWarning) log.warn(`   ${config.opencodeWarning}`);
-  log.info(tr('   Agentes externos: {0}.', [external ? tr('aceitos em POST /api/external/events (scripts/agent-event.mjs)') : tr('desligados (HABBLAUD_EXTERNAL=0)')]));
+  log.info(tr('   Agentes externos: {0}.', [external ? tr('aceitos em POST /api/external/events (scripts/agent-event.mjs)') : tr('desligados (ligue com HABBLAUD_EXTERNAL=1)')]));
   if (office.isDemo()) log.info(tr('   Modo demonstração ligado (agentes simulados misturados aos reais).'));
   if (config.terminal) log.info(tr('   Terminal: ligado (acesso só local).'));
   else log.info(tr('   Terminal: desligado ({0}).', [terminalOffReason(process.env, config.host, config.inDocker)]));

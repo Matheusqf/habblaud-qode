@@ -815,7 +815,7 @@ node scripts/agent-event.mjs end      --tool script
 Eventos: `start`, `prompt`, `activity`, `waiting`, `idle` y `end`; el primero de la sesión necesita `cwd` (la carpeta
 del proyecto). Una sesión sin eventos durante `HABBLAUD_EXTERNAL_TTL` minutos (30 por defecto) se va sola. Solo se
 acepta desde este equipo, no hay terminal, historial, tokens, responder ni mensajes, y los agentes externos **nunca
-suben a Habblaud World**. `HABBLAUD_EXTERNAL=0` lo desactiva.
+suben a Habblaud World**. En este fork QODE quedan desactivados hasta `HABBLAUD_EXTERNAL=1`.
 
 ### GitHub en la oficina
 
@@ -952,7 +952,7 @@ Todo funciona sin configurar nada. Si necesitas ajustar algo, usa variables de e
 | `HABBLAUD_OPENCODE_URL` | desactivado | Dirección del servidor `opencode serve` (por ejemplo `http://127.0.0.1:4096`), en modo Node. Solo el origen: sin usuario, ruta ni parámetros. Sin ella, OpenCode queda desactivado. |
 | `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Archivo con la contraseña del servidor (basic auth, usuario `opencode`). Se lee al iniciar Habblaud; tiene prioridad sobre `HABBLAUD_OPENCODE_PASSWORD`. |
 | `HABBLAUD_OPENCODE_PASSWORD` | — | La contraseña del servidor, cuando no hay archivo.|
-| `HABBLAUD_EXTERNAL` | activado | `0` desactiva los agentes externos (`POST /api/external/events`, ver [Otras herramientas](#otras-herramientas-agentes-externos)). |
+| `HABBLAUD_EXTERNAL` | desactivado | `1` activa los agentes externos (`POST /api/external/events`, ver [Otras herramientas](#otras-herramientas-agentes-externos)). |
 | `HABBLAUD_EXTERNAL_TTL` | `30` | Minutos sin eventos hasta que un agente externo se va solo (1 a 1440).|
 | `HABBLAUD_CODEX_APPSERVER` | activado (solo en modo Node, con la terminal) | `0` desactiva el canal paralelo: aprobar desde la oficina las solicitudes del `codex` en la terminal conectada al daemon (consulta [Codex](#codex)). |
 | `HABBLAUD_UPDATE_CHECK` | activada | `0` desactiva la comprobación de versión nueva (una consulta a las releases del repositorio en GitHub cada 6 h). |

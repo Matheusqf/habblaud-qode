@@ -78,7 +78,7 @@ export function parseExternalEvent(raw: unknown): ExternalEvent {
 export async function handleExternalEvent(req: IncomingMessage, res: ServerResponse, live: ExternalLive | undefined): Promise<void> {
   const ev = parseExternalEvent(await readJson(req));
   if (!live) {
-    sendJson(res, 404, { error: tr('agentes externos desligados (HABBLAUD_EXTERNAL=0)') });
+    sendJson(res, 404, { error: tr('agentes externos desligados (ligue com HABBLAUD_EXTERNAL=1)') });
     return;
   }
   let result;

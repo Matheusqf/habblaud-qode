@@ -80,7 +80,7 @@ export interface ApiDeps {
   codexLive?: CodexLive;
   /**
    * Agentes externos (ferramentas sem suporte próprio, ex.: Grok): recebe POST /api/external/events
-   * (server/external/http.ts). Ausente (HABBLAUD_EXTERNAL=0) = a rota responde 404. Mesma trava dos eventos do Codex.
+   * (server/external/http.ts). Ausente (sem HABBLAUD_EXTERNAL=1) = a rota responde 404. Mesma trava dos eventos do Codex.
    */
   externalLive?: ExternalLive;
   /**

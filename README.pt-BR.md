@@ -242,7 +242,10 @@ editor, a CLI antiga `cursor-agent` e os cloud agents não são lidos (veja [Gro
 
 ### 6. OpenCode no escritório (opcional)
 
-Se você usa o [OpenCode](https://opencode.ai) como servidor (`opencode serve`), as sessões dele entram no escritório como agentes principais (na sala da pasta do projeto), e os subagentes, como subagentes do principal. Para ligar, defina `HABBLAUD_OPENCODE_URL` (por exemplo `http://127.0.0.1:4096`) e, se o servidor tiver senha, `HABBLAUD_OPENCODE_PASSWORD_FILE` (ou `HABBLAUD_OPENCODE_PASSWORD`); veja [Configuração](#configuração). Por enquanto o Habblaud só lê do servidor. Quando ele some, os agentes saem do escritório e voltam quando ele volta. Ainda não está no Docker: use o modo Node.
+O QODE Office observa o OpenCode de dois jeitos, ambos só leitura e desligados até o opt-in:
+
+- **SQLite local:** `HABBLAUD_OPENCODE=1` mais a allowlist em `HABBLAUD_OPENCODE_PROJECTS` (caminhos absolutos). Só metadados; o banco abre somente leitura.
+- **HTTP `opencode serve`:** defina `HABBLAUD_OPENCODE_URL` (por exemplo `http://127.0.0.1:4096`) e, se o servidor tiver senha, `HABBLAUD_OPENCODE_PASSWORD_FILE` (ou `HABBLAUD_OPENCODE_PASSWORD`); veja [Configuração](#configuração). Só GET/SSE. Quando o servidor some, os agentes saem do escritório e voltam quando ele volta. Ainda não está no Docker: use o modo Node.
 
 O `codex` no terminal, que roda as sessões num servidor em segundo plano (o daemon do app-server), também pode ser
 aprovado pelo escritório **sem os hooks**, pelo canal paralelo, com o Habblaud no modo Node (veja [Codex](#codex)).
@@ -808,7 +811,7 @@ node scripts/agent-event.mjs end      --tool script
   toolName?, input?}`; `tool` é um nome curto em minúsculas (`script`), que vira o id da conta.
 - **Limites:** só vale pelo próprio computador (como os eventos do Codex); não há terminal, histórico, tokens,
   responder nem mandar mensagens (o Habblaud não tem como falar com a ferramenta); e os agentes externos **nunca
-  sobem ao Habblaud World**. `HABBLAUD_EXTERNAL=0` desliga.
+  sobem ao Habblaud World**. Neste fork QODE ficam desligados até `HABBLAUD_EXTERNAL=1`.
 
 ### GitHub no escritório
 
@@ -940,10 +943,12 @@ Tudo funciona sem configurar nada. Se precisar ajustar, use variáveis de ambien
 | `HABBLAUD_GROK` | ligado | `0` desliga o Grok Build no escritório. |
 | `HABBLAUD_GROK_DIRS` | detecção automática | Pastas do Grok Build, separadas por vírgula (no lugar de `~/.grok*` e `GROK_HOME`). |
 | `HABBLAUD_CODEX_BIN` | `codex` do PATH (no Windows, `codex.exe`) | O binário do Codex que entrega as mensagens (`codex queue`), no modo Node ou no `npm run codex:bridge`, e que o canal paralelo usa para se juntar ao daemon. |
-| `HABBLAUD_OPENCODE_URL` | desligado | Endereço do servidor `opencode serve` (por exemplo `http://127.0.0.1:4096`), no modo Node. Só a origem: sem usuário, caminho nem parâmetros. Sem ela, o OpenCode fica desligado. |
-| `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Arquivo com a senha do servidor (basic auth, usuário `opencode`). Lido ao iniciar o Habblaud; vence `HABBLAUD_OPENCODE_PASSWORD`. |
+| `HABBLAUD_OPENCODE` | desligado | `1` liga a fonte SQLite local do OpenCode (só metadados, somente leitura). Precisa de `HABBLAUD_OPENCODE_PROJECTS`. |
+| `HABBLAUD_OPENCODE_PROJECTS` | — | Caminhos absolutos de projeto, separados por vírgula; allowlist vazia = nenhuma sessão SQLite entra. |
+| `HABBLAUD_OPENCODE_URL` | desligado | Endereço do servidor `opencode serve` (por exemplo `http://127.0.0.1:4096`), no modo Node. Só a origem: sem usuário, caminho nem parâmetros. Sem ela, a fonte HTTP fica desligada. |
+| `HABBLAUD_OPENCODE_PASSWORD_FILE` | — | Arquivo com a senha do servidor (basic auth, usuário `opencode`). Lido ao iniciar o QODE Office; vence `HABBLAUD_OPENCODE_PASSWORD`. |
 | `HABBLAUD_OPENCODE_PASSWORD` | — | A senha do servidor, quando não há arquivo.|
-| `HABBLAUD_EXTERNAL` | ligado | `0` desliga os agentes externos (`POST /api/external/events`, ver [Outras ferramentas](#outras-ferramentas-agentes-externos)). |
+| `HABBLAUD_EXTERNAL` | desligado | `1` liga os agentes externos (`POST /api/external/events`, ver [Outras ferramentas](#outras-ferramentas-agentes-externos)). |
 | `HABBLAUD_EXTERNAL_TTL` | `30` | Minutos sem eventos até um agente externo sair sozinho (1 a 1440).|
 | `HABBLAUD_CODEX_APPSERVER` | ligado (só no modo Node, com o terminal) | `0` desliga o canal paralelo: aprovar pelo escritório os pedidos do `codex` no terminal ligado ao daemon (veja [Codex](#codex)). |
 | `HABBLAUD_UPDATE_CHECK` | ligado | `0` desliga a verificação de versão nova (uma consulta às releases do repositório no GitHub a cada 6 h). |

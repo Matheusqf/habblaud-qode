@@ -42,6 +42,8 @@ export const AGENT_RULES: Record<keyof AgentInfo, Rule> = {
   permission: 'drop',
   canMessage: 'drop',
   observed: 'keep',
+  // Pergunta de fim de turno (texto livre do agente): não sai de agente privado.
+  reply: 'drop',
 };
 
 export const ACTIVITY_RULES: Record<keyof Activity, Rule> = {
@@ -55,6 +57,7 @@ export const ACTIVITY_RULES: Record<keyof Activity, Rule> = {
   durationMs: 'keep',
   error: 'keep',
   questions: 'drop',
+  questionsHidden: 'drop',
 };
 
 export const ROOM_RULES: Record<keyof RoomInfo, Rule> = {

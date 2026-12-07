@@ -24,6 +24,7 @@ import { describeMessage, MESSAGE_TOOL } from '../messages';
 import { pickName } from '../names';
 import { demoGitHubEvent } from './github';
 import { demoCodexPermission, demoPermission, type DemoPermissionKind } from './permission';
+import { PRODUCT_NAME } from '../brand';
 import { tr } from '../i18n';
 
 interface DemoProject {
@@ -475,13 +476,13 @@ export class DemoSimulator {
       return true;
     }
     if (answers) {
-      this.activity(a, now, { kind: 'other', icon: '💬', text: tr('Respondido no QODE Office'), detail: answerSummary(p.questions ?? [], answers), tool: 'PermissionRequest' });
+      this.activity(a, now, { kind: 'other', icon: '💬', text: tr('Respondido no {0}', [PRODUCT_NAME]), detail: answerSummary(p.questions ?? [], answers), tool: 'PermissionRequest' });
     } else if (d.behavior === 'allow') {
-      const text = d.forSession ? tr('Aprovado no QODE Office (nesta sessão)') : d.suggestion !== undefined ? tr('Aprovado no QODE Office (sempre permitir)') : tr('Aprovado no QODE Office');
+      const text = d.forSession ? tr('Aprovado no {0} (nesta sessão)', [PRODUCT_NAME]) : d.suggestion !== undefined ? tr('Aprovado no {0} (sempre permitir)', [PRODUCT_NAME]) : tr('Aprovado no {0}', [PRODUCT_NAME]);
       this.activity(a, now, { kind: 'other', icon: '✅', text, detail: title, tool: 'PermissionRequest' });
     } else {
       // O canal paralelo não leva motivo ao Codex.
-      this.activity(a, now, { kind: 'wait', icon: '🚫', text: tr('Recusado no QODE Office'), detail: d.message && !parallel ? `${title} — ${d.message}` : title, tool: 'PermissionRequest' });
+      this.activity(a, now, { kind: 'wait', icon: '🚫', text: tr('Recusado no {0}', [PRODUCT_NAME]), detail: d.message && !parallel ? `${title} — ${d.message}` : title, tool: 'PermissionRequest' });
     }
     this.resumeFromWaiting(a, now);
     return true;

@@ -5,6 +5,7 @@
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import { PRODUCT_NAME } from '../../shared/brand';
 import type { CodexDecision, PermissionRequestInfo } from '../../shared/types';
 import { log, setQuiet } from '../log';
 import { NameStore } from '../model/names';
@@ -198,9 +199,9 @@ describe('registerParallel: o pedido do canal do app-server', () => {
 describe('decisão do escritório num pedido parallel', () => {
   it('allow → accept, allow + forSession → acceptForSession, deny → decline; o cartão fica até o resolveParallel', async () => {
     const cases: Array<[Parameters<PermissionRegistry['decide']>[1], CodexDecision, string]> = [
-      [{ behavior: 'allow' }, 'accept', 'Aprovado no Habblaud'],
-      [{ behavior: 'allow', forSession: true }, 'acceptForSession', 'Aprovado no Habblaud (nesta sessão)'],
-      [{ behavior: 'deny', message: 'não' }, 'decline', 'Recusado no Habblaud'],
+      [{ behavior: 'allow' }, 'accept', `Aprovado no ${PRODUCT_NAME}`],
+      [{ behavior: 'allow', forSession: true }, 'acceptForSession', `Aprovado no ${PRODUCT_NAME} (nesta sessão)`],
+      [{ behavior: 'deny', message: 'não' }, 'decline', `Recusado no ${PRODUCT_NAME}`],
     ];
     for (const [decision, expected, text] of cases) {
       // Arrange
@@ -275,7 +276,7 @@ describe('decisão do escritório num pedido parallel', () => {
     state.reply = 'gone';
     expect(await registry.decide(id, { behavior: 'allow' })).toBe('not-found');
     expect(snapAgent(office, MAIN)!.permission).toBeUndefined();
-    expect(office.detail(MAIN)!.history.map((h) => h.text)).not.toContain('Aprovado no Habblaud');
+    expect(office.detail(MAIN)!.history.map((h) => h.text)).not.toContain(`Aprovado no ${PRODUCT_NAME}`);
   });
 
   it('duas decisões ao mesmo tempo (duas abas): a segunda é conflict e só uma vai ao canal', async () => {

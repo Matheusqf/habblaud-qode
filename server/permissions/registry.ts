@@ -33,6 +33,7 @@ import { toolView } from '../sources/terminal';
 import { codexToolView } from './codex';
 import { askCount, askFormat, DEFAULT_TIMEOUT_MS, fitsFormat, isQuestion, parallelChoice, parseHookInput, pickSuggestions, present, rec, unsupportedByCodex, wrongKind, type AskFormat } from './registry-parse';
 import { callSignature, scanToolCall } from './transcript';
+import { PRODUCT_NAME } from '../../shared/brand';
 import { tr } from '../../shared/i18n';
 
 export { applyPermission, DEFAULT_TIMEOUT_MS, InvalidRequest, MAX_TIMEOUT_MS, MIN_TIMEOUT_MS, parseDecision, pickSuggestions } from './registry-parse';
@@ -64,10 +65,10 @@ const NO_EXPIRY = Number.MAX_SAFE_INTEGER;
 /** Justificativa do pedido (app-server) no detalhe da atividade. */
 const REASON_MAX = 300;
 const PARALLEL_DONE: Readonly<Record<CodexDecision, string>> = {
-  accept: tr('Aprovado no Habblaud'),
-  acceptForSession: tr('Aprovado no Habblaud (nesta sessão)'),
-  decline: tr('Recusado no Habblaud'),
-  cancel: tr('Recusado no Habblaud (e interrompido)'),
+  accept: tr('Aprovado no {0}', [PRODUCT_NAME]),
+  acceptForSession: tr('Aprovado no {0} (nesta sessão)', [PRODUCT_NAME]),
+  decline: tr('Recusado no {0}', [PRODUCT_NAME]),
+  cancel: tr('Recusado no {0} (e interrompido)', [PRODUCT_NAME]),
 };
 
 /** O que o registro usa do Office (interface mínima: facilita os testes). */
@@ -486,8 +487,8 @@ export class PermissionRegistry {
     const now = this.now();
     const act: Activity =
       d.behavior === 'allow'
-        ? { id: `${p.agentId}#perm-ok:${id}`, at: now, kind: 'other', icon: '✅', text: d.suggestion !== undefined ? tr('Aprovado no Habblaud (sempre permitir)') : tr('Aprovado no Habblaud'), detail: p.info.title, tool: 'PermissionRequest' }
-        : { id: `${p.agentId}#perm-no:${id}`, at: now, kind: 'wait', icon: '🚫', text: tr('Recusado no Habblaud'), detail: d.message ? `${p.info.title} — ${d.message}` : p.info.title, tool: 'PermissionRequest' };
+        ? { id: `${p.agentId}#perm-ok:${id}`, at: now, kind: 'other', icon: '✅', text: d.suggestion !== undefined ? tr('Aprovado no {0} (sempre permitir)', [PRODUCT_NAME]) : tr('Aprovado no {0}', [PRODUCT_NAME]), detail: p.info.title, tool: 'PermissionRequest' }
+        : { id: `${p.agentId}#perm-no:${id}`, at: now, kind: 'wait', icon: '🚫', text: tr('Recusado no {0}', [PRODUCT_NAME]), detail: d.message ? `${p.info.title} — ${d.message}` : p.info.title, tool: 'PermissionRequest' };
     this.opts.office.addActivity(p.agentId, act, false);
     return 'ok';
   }
@@ -501,7 +502,7 @@ export class PermissionRegistry {
     const answers = checkAnswers(questions, raw);
     if (!answers || answers.some((a) => !fitsFormat(p.askFormat?.[a.question], a))) return 'invalid-answer';
     this.resolve(p, { status: 'decided', behavior: 'answer', answers });
-    const act: Activity = { id: `${p.agentId}#perm-answer:${p.info.id}`, at: this.now(), kind: 'other', icon: '💬', text: tr('Respondido no Habblaud'), detail: answerSummary(questions, answers), tool: 'PermissionRequest' };
+    const act: Activity = { id: `${p.agentId}#perm-answer:${p.info.id}`, at: this.now(), kind: 'other', icon: '💬', text: tr('Respondido no {0}', [PRODUCT_NAME]), detail: answerSummary(questions, answers), tool: 'PermissionRequest' };
     this.opts.office.addActivity(p.agentId, act, false);
     return 'ok';
   }
