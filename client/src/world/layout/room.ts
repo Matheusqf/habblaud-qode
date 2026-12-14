@@ -88,7 +88,14 @@ export function roomVariant(seed: number): RoomVariant {
 
 export function layoutProjectRoom(room: RoomInput, theme: RoomTheme): AreaLayout {
   const style = room.style ?? roomStyle(room.seed);
-  const area = style === 'gather' ? layoutGatherRoom(room, theme) : style === 'openspace' ? layoutOpenspaceRoom(room, theme) : layoutIslandRoom(room, theme);
+  const area =
+    getCoreLayout() === 'individual'
+      ? layoutIslandRoom(room, theme)
+      : style === 'gather'
+        ? layoutGatherRoom(room, theme)
+        : style === 'openspace'
+          ? layoutOpenspaceRoom(room, theme)
+          : layoutIslandRoom(room, theme);
   if (room.season === 'halloween') applyHalloween(area, room.slot);
   if (room.decor) applyBrandDecor(area, room.decor);
   return area;
