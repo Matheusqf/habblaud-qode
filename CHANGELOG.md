@@ -33,6 +33,7 @@ do meio (0.**3**.0).
 - **Sync upstream habblaud v1.0.6 (merge):** o fork recebe Grok Build, salas compactas, cidade dos projetos, canal paralelo do Codex, política de segurança, serviço systemd e as correções de 1.0.4–1.0.6, sem rebase. Na QODE o **Habblaud World fica desligado** até `HABBLAUD_WORLD=1`. O remoto do celular só sobe com `HABBLAUD_REMOTE_CELL=1`. Terminal interativo e **Novo agente** continuam atrás de `HABBLAUD_PTY=1`. OpenCode SQLite observe-only (`HABBLAUD_OPENCODE=1` + allowlist) permanece; a fonte HTTP do upstream (`HABBLAUD_OPENCODE_URL`) entra ao lado. Agentes externos (`POST /api/external/events`) só ligam com `HABBLAUD_EXTERNAL=1`.
 - **Campos novos `reply` e `questionsHidden`:** pergunta de fim de turno e a contagem de perguntas ocultas não saem de agente privado nem do DTO remoto (fail-closed, como `questions`).
 - **Sync upstream habblaud v1.0.9 (merge):** o fork recebe o papel personalizado dos subagentes do Codex (1.0.7), a rua com trânsito/chegada de carro e sons da rua (1.0.8, sons desligados por padrão), a caixa de escritório vazio fechável e o layout individual (1.0.9). Defaults QODE (World, remoto, PTY, EXTERNAL, OpenCode SQLite) não mudam.
+- **Layout Individual × salas QODE:** com o núcleo Individual, as salas de projeto passam a usar os três cubículos do upstream mesmo quando o estilo da sala é gather/openspace (ilha de 6 mesas). Completo e Compacto não mudam.
 
 ## [1.0.9] - 2026-12-14
 
