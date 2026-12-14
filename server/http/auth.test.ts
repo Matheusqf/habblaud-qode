@@ -23,6 +23,7 @@ import { createApiHandler } from './app';
 import { Hub } from './sse';
 import { Office } from '../model/office';
 import { NameStore } from '../model/names';
+import { HAS_POSIX_MODES } from '../test/fixtures';
 import { AccountsService } from '../accounts/service';
 import { FileFetcher } from '../deliveries/fetcher';
 import { DictationService } from '../dictation/dictation';
@@ -102,7 +103,7 @@ describe('hash de senha', () => {
   it('auth.json é 0600, tem generation e não contém a senha', () => {
     const d = mkdtempSync(join(tmpdir(), 'qode-auth-'));
     const body = writePasswordFile(d, PW);
-    expect(statSync(join(d, 'auth.json')).mode & 0o777).toBe(0o600);
+    if (HAS_POSIX_MODES) expect(statSync(join(d, 'auth.json')).mode & 0o777).toBe(0o600);
     expect(body.generation.length).toBeGreaterThanOrEqual(8);
     expect(JSON.stringify(body)).not.toContain(PW);
   });

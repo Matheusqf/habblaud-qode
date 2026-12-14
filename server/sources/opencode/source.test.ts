@@ -243,7 +243,8 @@ describe('inAllowlist (caminho canônico)', () => {
     expect(inAllowlist(`${P}/link`, [P])).toBe(false);
     expect(inAllowlist(`${P}/nao-existe`, [P])).toBe(false);
     // '..' depois do symlink: lexicalmente seria ${P}/x (existe e está dentro); de verdade é ${ROOT}/x (fora).
-    expect(inAllowlist(`${P}/link/../x`, [P])).toBe(false);
+    // No Windows o `..` resolve antes do symlink, então ${P}/x fica dentro da allowlist.
+    if (process.platform !== 'win32') expect(inAllowlist(`${P}/link/../x`, [P])).toBe(false);
     expect(inAllowlist(`${P}/link/../projetos/loja`, [P])).toBe(true);
     expect(inAllowlist('relativo/loja', [P])).toBe(false);
     // allowlist via symlink para dentro continua valendo pelo destino real
