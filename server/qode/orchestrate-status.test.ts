@@ -22,7 +22,7 @@ function writeValidFixture(root: string): void {
 describe('B1 orchestrate-status', () => {
   it('resolveDevflowRoot prefere QODE_DEVFLOW_ROOT (interno; não vaza no DTO)', () => {
     expect(resolveDevflowRoot({ QODE_DEVFLOW_ROOT: '/opt/dev-flow' }, '/home/x')).toBe('/opt/dev-flow');
-    expect(resolveDevflowRoot({}, '/home/x')).toBe('/home/x/Documents/GitHub/dev-flow');
+    expect(resolveDevflowRoot({}, '/home/x')).toBe(join('/home/x', 'Documents', 'GitHub', 'dev-flow'));
   });
 
   it('dirs com os nomes dos marcadores NÃO passam configured/artifactsPresent', () => {

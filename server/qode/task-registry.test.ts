@@ -164,7 +164,7 @@ describe('HB-INT-01 regressões da revisão ZikaBOT (P1/P2)', () => {
 });
 
 describe('HB-INT-01 regressões da revisão ZikaBOT (msg 1791924989.894939)', () => {
-  it('1: FIFO no caminho do registo não bloqueia; fica unavailable', async () => {
+  it.skipIf(process.platform === 'win32')('1: FIFO no caminho do registo não bloqueia; fica unavailable', async () => {
     const {execFileSync, spawnSync} = await import('node:child_process');
     const root = mkdtempSync(join(tmpdir(), 'hb-fifo-'));
     try {

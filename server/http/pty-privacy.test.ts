@@ -236,6 +236,7 @@ describe('PTY + privacidade QODE (app real)', () => {
       hidden: (info) => qode.hiddenPty(info),
       onChange: () => office.markDirty(),
       readSession: () => ({ sessionId: SESSION, startedAt: clock - 800 }),
+      hasConversation: () => true,
       procInfo: async (pid) => (alive.has(pid) ? { startMs: clock - 800, name: 'claude' } : undefined),
       isAlive: (pid) => alive.has(pid),
       killPid: (pid) => void alive.delete(pid),

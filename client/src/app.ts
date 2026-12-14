@@ -6,7 +6,8 @@ import { createWorld, type WorldApi } from './world';
 import { createUI } from './ui';
 import type { CitySceneHost } from './ui/world/scene-switch';
 import type { CityScene } from './world/city';
-import { migrateLegacyKeys, safeLocalStorage } from './ui/prefs';
+import { loadPrefs, migrateLegacyKeys, safeLocalStorage } from './ui/prefs';
+import { setCoreLayout } from './world/constants';
 import { getLocale, tr } from '../../shared/i18n';
 import { ensureAuthenticated } from './net/auth-gate';
 import { applyViewMode } from './ui/view-mode';
@@ -17,6 +18,8 @@ import { mountCards } from './ui/cards';
 export function start(): void {
   // Antes de tudo: o mundo (carteiras) e a UI (preferências) leem o localStorage ao serem criados.
   migrateLegacyKeys(safeLocalStorage());
+  // O formato do núcleo define a coluna de cada sala: fica fixo até recarregar a página.
+  setCoreLayout(loadPrefs(safeLocalStorage()).coreLayout);
 
   // Pacote de tema (white-label): resolvido uma vez (?theme= > VITE_HABBLAUD_THEME > padrão) e
   // aplicado ao documento (título, marca do produto, paleta/fontes). Mundo e UI leem o pacote
